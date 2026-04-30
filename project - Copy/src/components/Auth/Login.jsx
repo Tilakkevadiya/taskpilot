@@ -7,6 +7,8 @@ import axios from 'axios';
 import { GoogleLogin } from '@react-oauth/google';
 import { useAuth } from '../../context/AuthContext';
 import { toast } from 'react-hot-toast';
+import API_BASE_URL from "../../config/api";
+
 
 const Login = () => {
     const { login } = useAuth();
@@ -34,7 +36,7 @@ const Login = () => {
         setIsLoading(true);
 
         try {
-            const response = await axios.post('http://localhost:8080/api/auth/login', formData);
+            const response = await axios.post(`${API_BASE_URL}/api/auth/login`, formData);
             const { accessToken, refreshToken, user } = response.data;
 
             login(user, accessToken, refreshToken);
@@ -50,7 +52,7 @@ const Login = () => {
 
     const handleGoogleSuccess = async (credentialResponse) => {
         try {
-            const res = await axios.post('http://localhost:8080/api/auth/oauth/google', {
+            const res = await axios.post(`${API_BASE_URL}/api/auth/oauth/google`, {
                 idToken: credentialResponse.credential
             });
             const { accessToken, refreshToken, user } = res.data;

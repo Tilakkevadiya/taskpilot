@@ -15,6 +15,8 @@ import {
 } from 'lucide-react'
 import { useAuth } from '../../context/AuthContext'
 import './Dashboard.css'
+import API_BASE_URL from "../../config/api";
+
 
 const Dashboard = () => {
   const navigate = useNavigate()
@@ -33,8 +35,8 @@ const Dashboard = () => {
       try {
         const token = localStorage.getItem('token')
         const [tasksRes, meetingsRes] = await Promise.all([
-          axios.get('http://localhost:8080/api/tasks', { headers: { Authorization: `Bearer ${token}` } }),
-          axios.get('http://localhost:8080/api/meetings', { headers: { Authorization: `Bearer ${token}` } })
+          axios.get(`${API_BASE_URL}/api/tasks`, { headers: { Authorization: `Bearer ${token}` } }),
+          axios.get(`${API_BASE_URL}/api/meetings`, { headers: { Authorization: `Bearer ${token}` } })
         ])
 
         const tasks = tasksRes.data.data

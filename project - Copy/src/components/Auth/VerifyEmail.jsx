@@ -4,6 +4,8 @@ import { useNavigate } from 'react-router-dom';
 import AuthLayout from './AuthLayout';
 import './Auth.css';
 import axios from 'axios';
+import API_BASE_URL from "../../config/api";
+
 
 const VerifyEmail = () => {
     const [token, setToken] = useState('');
@@ -18,7 +20,7 @@ const VerifyEmail = () => {
         setIsLoading(true);
 
         try {
-            await axios.post('http://localhost:8080/api/auth/verify-email', { token });
+            await axios.post(`${API_BASE_URL}/api/auth/verify-email`, { token });
             setSuccess(true);
             setTimeout(() => navigate('/login'), 2000);
         } catch (err) {

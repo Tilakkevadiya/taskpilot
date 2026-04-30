@@ -14,7 +14,7 @@ import java.util.Collections;
 
 @RestController
 @RequestMapping("/api/email")
-@CrossOrigin(origins = "*")
+
 public class EmailController {
 
     private final UserEmailService userEmailService;

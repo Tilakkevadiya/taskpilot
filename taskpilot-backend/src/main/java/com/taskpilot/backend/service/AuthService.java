@@ -58,6 +58,9 @@ public class AuthService {
     @Value("${spring.security.oauth2.client.registration.google.client-id}")
     private String googleClientId;
 
+    @Value("${frontend.url}")
+    private String frontendUrl;
+
     public void registerUser(RegisterRequest request) {
         if (userRepository.findByEmail(request.getEmail()).isPresent()) {
             throw new RuntimeException("Email is already registered");
@@ -227,7 +230,7 @@ public class AuthService {
         verificationTokenRepository.save(verificationToken);
 
         // Send Link
-        String resetLink = "http://localhost:3000/reset-password?token=" + token;
+        String resetLink = frontendUrl + "/reset-password?token=" + token;
         String subject = "Reset your TaskPilot AI Password";
         String body = "Hello " + user.getUsername() + ",\n\n" +
                 "Click the link below to reset your password:\n" + resetLink + "\n\n" +

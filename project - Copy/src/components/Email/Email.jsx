@@ -4,6 +4,8 @@ import axios from 'axios'
 import { useUsage } from '../../context/UsageContext'
 import './Email.css'
 import { toast } from 'react-hot-toast'
+import API_BASE_URL from "../../config/api";
+
 
 const Email = () => {
   const { decrementUsage } = useUsage()
@@ -52,7 +54,7 @@ const Email = () => {
       const user = JSON.parse(localStorage.getItem('user'))
       if (user?.planType === 'PREMIUM') {
         try {
-          const res = await axios.get('http://localhost:8080/api/email/contacts')
+          const res = await axios.get(`${API_BASE_URL}/api/email/contacts`)
           setContacts(res.data)
         } catch (err) {
           console.error("Failed to fetch contacts", err)
@@ -139,7 +141,7 @@ const Email = () => {
         // so for now we send without files if it's from a saved draft 
         // unless we implement a more complex storage logic.
 
-        await axios.post('http://localhost:8080/api/email/send', formData, {
+        await axios.post(`${API_BASE_URL}/api/email/send`, formData, {
             headers: { 'Content-Type': 'multipart/form-data' }
         });
         toast.success('Email sent successfully! ✈️');
@@ -170,7 +172,7 @@ const Email = () => {
         formData.append('files', file)
       })
 
-      await axios.post('http://localhost:8080/api/email/send', formData, {
+      await axios.post(`${API_BASE_URL}/api/email/send`, formData, {
         headers: {
           'Content-Type': 'multipart/form-data'
         }

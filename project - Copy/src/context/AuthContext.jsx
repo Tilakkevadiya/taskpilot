@@ -1,5 +1,7 @@
 import React, { createContext, useState, useEffect, useContext } from 'react';
 import axios from 'axios';
+import API_BASE_URL from "../config/api";
+
 
 const AuthContext = createContext();
 
@@ -65,7 +67,7 @@ export const AuthProvider = ({ children }) => {
             const token = localStorage.getItem('token');
             if (!token) return;
             
-            const response = await axios.get('http://localhost:8080/api/auth/me');
+            const response = await axios.get(`${API_BASE_URL}/api/auth/me`);
             const userData = response.data;
             setUser(userData);
             localStorage.setItem('user', JSON.stringify(userData));

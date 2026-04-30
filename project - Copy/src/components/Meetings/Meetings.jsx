@@ -4,6 +4,8 @@ import axios from 'axios'
 import { useUsage } from '../../context/UsageContext'
 import './Meetings.css'
 import { toast } from 'react-hot-toast'
+import API_BASE_URL from "../../config/api";
+
 
 const Meetings = () => {
   const { fetchUsage } = useUsage()
@@ -26,7 +28,7 @@ const Meetings = () => {
   const fetchMeetings = async () => {
     try {
       const token = localStorage.getItem('token')
-      const response = await axios.get('http://localhost:8080/api/meetings', {
+      const response = await axios.get(`${API_BASE_URL}/api/meetings`, {
         headers: { Authorization: `Bearer ${token}` }
       })
       const mappedMeetings = response.data.data.map(m => ({
@@ -82,7 +84,7 @@ const Meetings = () => {
       
       console.log("Sending meeting:", meetingData)
       const token = localStorage.getItem('token')
-      const response = await axios.post('http://localhost:8080/api/meetings', meetingData, {
+      const response = await axios.post(`${API_BASE_URL}/api/meetings`, meetingData, {
         headers: { Authorization: `Bearer ${token}` }
       })
       
@@ -130,7 +132,7 @@ const Meetings = () => {
     setMeetings(meetings.filter(meeting => meeting.id !== id))
     try {
       const token = localStorage.getItem('token')
-      await axios.delete(`http://localhost:8080/api/meetings/${id}`, {
+      await axios.delete(`${API_BASE_URL}/api/meetings/${id}`, {
         headers: { Authorization: `Bearer ${token}` }
       })
       toast.success("Meeting deleted 🗑️")

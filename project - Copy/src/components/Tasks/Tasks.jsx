@@ -4,6 +4,8 @@ import axios from 'axios'
 import { useUsage } from '../../context/UsageContext'
 import './Tasks.css'
 import { toast } from 'react-hot-toast'
+import API_BASE_URL from "../../config/api";
+
 
 const Tasks = () => {
   const { fetchUsage } = useUsage()
@@ -19,7 +21,7 @@ const Tasks = () => {
   const fetchTasks = async () => {
     try {
       const token = localStorage.getItem('token')
-      const response = await axios.get('http://localhost:8080/api/tasks', {
+      const response = await axios.get(`${API_BASE_URL}/api/tasks`, {
         headers: { Authorization: `Bearer ${token}` }
       })
       setTasks(response.data.data.map(task => ({
@@ -55,7 +57,7 @@ const Tasks = () => {
 
     try {
       const token = localStorage.getItem('token')
-      await axios.put(`http://localhost:8080/api/tasks/${id}/status`, { status: newStatus }, {
+      await axios.put(`${API_BASE_URL}/api/tasks/${id}/status`, { status: newStatus }, {
         headers: { Authorization: `Bearer ${token}` }
       })
       toast.success(newStatus === 'COMPLETED' ? "Task completed! 🎉" : "Task marked as pending")
@@ -98,12 +100,12 @@ const Tasks = () => {
       
       let response;
       if (isEditing) {
-        response = await axios.put(`http://localhost:8080/api/tasks/${editingTaskId}`, payload, {
+        response = await axios.put(`${API_BASE_URL}/api/tasks/${editingTaskId}`, payload, {
           headers: { Authorization: `Bearer ${token}` }
         })
         toast.success('Task updated successfully! ✨')
       } else {
-        response = await axios.post('http://localhost:8080/api/tasks', payload, {
+        response = await axios.post(`${API_BASE_URL}/api/tasks`, payload, {
           headers: { Authorization: `Bearer ${token}` }
         })
         toast.success('Task created successfully! 🚀')
@@ -146,7 +148,7 @@ const Tasks = () => {
 
     try {
       const token = localStorage.getItem('token')
-      await axios.delete(`http://localhost:8080/api/tasks/${id}`, {
+      await axios.delete(`${API_BASE_URL}/api/tasks/${id}`, {
         headers: { Authorization: `Bearer ${token}` }
       })
       toast.success("Task deleted")

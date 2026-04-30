@@ -5,6 +5,8 @@ import { FileText, Upload, Search, Download, Trash2, File, Sparkles } from 'luci
 import PremiumLock from '../UI/PremiumLock'
 import { useUsage } from '../../context/UsageContext'
 import './Documents.css'
+import API_BASE_URL from "../../config/api";
+
 
 const Documents = () => {
   const { decrementUsage } = useUsage()
@@ -54,7 +56,7 @@ const Documents = () => {
         formData.append('content', `Document Title: ${doc.name}. (Content extraction placeholder)`);
       }
 
-      const response = await axios.post('http://localhost:8080/api/ai/summarize', 
+      const response = await axios.post(`${API_BASE_URL}/api/ai/summarize`, 
         formData,
         { 
           headers: { 
@@ -92,7 +94,7 @@ const Documents = () => {
       const formData = new FormData()
       formData.append('file', doc.rawFile)
 
-      const response = await axios.post('http://localhost:8080/api/ai/extract-text', 
+      const response = await axios.post(`${API_BASE_URL}/api/ai/extract-text`, 
         formData,
         { 
           headers: { 
@@ -123,7 +125,7 @@ const Documents = () => {
       if (doc.rawFile) formData.append('file', doc.rawFile)
       else formData.append('content', `Document: ${doc.name}`)
 
-      const response = await axios.post('http://localhost:8080/api/ai/key-points', 
+      const response = await axios.post(`${API_BASE_URL}/api/ai/key-points`, 
         formData,
         { 
           headers: { 

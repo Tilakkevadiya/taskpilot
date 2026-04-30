@@ -18,6 +18,8 @@ import axios from 'axios'
 import { useAuth } from '../../context/AuthContext'
 import { useUsage } from '../../context/UsageContext'
 import './Premium.css'
+import API_BASE_URL from "../../config/api";
+
 
 // ─── Simple Toast Helper ────────────────────────────────────────────────────
 const showToast = (message, type = 'info') => {
@@ -59,7 +61,7 @@ const Premium = ({ isOpen, onClose }) => {
     try {
       const token = localStorage.getItem('token')
       const orderRes = await axios.post(
-        `${import.meta.env.VITE_API_URL || 'http://localhost:8080/api'}/payment/create-order`,
+        `${API_BASE_URL}/api/payment/create-order`,
         {},
         { headers: { Authorization: `Bearer ${token}` } }
       )
@@ -83,7 +85,7 @@ const Premium = ({ isOpen, onClose }) => {
           setStep('verifying')
           try {
             await axios.post(
-              `${import.meta.env.VITE_API_URL || 'http://localhost:8080/api'}/payment/verify`,
+              `${API_BASE_URL}/api/payment/verify`,
               {
                 razorpay_order_id: response.razorpay_order_id,
                 razorpay_payment_id: response.razorpay_payment_id,
@@ -93,7 +95,7 @@ const Premium = ({ isOpen, onClose }) => {
             )
 
             const refreshRes = await axios.post(
-              `${import.meta.env.VITE_API_URL || 'http://localhost:8080/api'}/payment/refresh-token`,
+              `${API_BASE_URL}/api/payment/refresh-token`,
               {},
               { headers: { Authorization: `Bearer ${token}` } }
             )

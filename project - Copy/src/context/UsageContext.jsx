@@ -1,5 +1,7 @@
 import React, { createContext, useContext, useState, useEffect } from 'react';
 import axios from 'axios';
+import API_BASE_URL from "../config/api";
+
 
 const UsageContext = createContext();
 
@@ -17,7 +19,7 @@ export const UsageProvider = ({ children }) => {
   const fetchUsage = async () => {
     try {
       const token = localStorage.getItem('token');
-      const response = await axios.get('http://localhost:8080/api/usage/current', {
+      const response = await axios.get(`${API_BASE_URL}/api/usage/current`, {
         headers: { Authorization: `Bearer ${token}` }
       });
       setUsage({

@@ -11,7 +11,7 @@ import org.springframework.web.bind.annotation.*;
 
 @RestController
 @RequestMapping("/api/assistant")
-@CrossOrigin(origins = "*")
+
 public class AssistantController {
 
     @Autowired
