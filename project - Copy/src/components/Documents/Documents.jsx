@@ -1,16 +1,30 @@
-import React, { useState } from 'react'
+import React, { useState, useEffect } from 'react'
 import axios from 'axios'
 import { toast } from 'react-hot-toast'
 import { FileText, Upload, Search, Download, Trash2, File, Sparkles } from 'lucide-react'
 import PremiumLock from '../UI/PremiumLock'
 import { useUsage } from '../../context/UsageContext'
+import { useAuth } from '../../context/AuthContext'
 import './Documents.css'
 import API_BASE_URL from "../../config/api";
 
 
 const Documents = () => {
   const { decrementUsage } = useUsage()
-  const [documents, setDocuments] = useState([])
+  const { user } = useAuth()
+  
+  const storageKey = `taskpilot_documents_${user?.email || 'guest'}`
+
+  const [documents, setDocuments] = useState(() => {
+    const saved = localStorage.getItem(storageKey)
+    return saved ? JSON.parse(saved) : []
+  })
+
+  useEffect(() => {
+    // Only save metadata, not the raw file object
+    const docsToSave = documents.map(({ rawFile, ...rest }) => rest)
+    localStorage.setItem(storageKey, JSON.stringify(docsToSave))
+  }, [documents, storageKey])
 
   const [selectedDoc, setSelectedDoc] = useState(null)
   const [summaryText, setSummaryText] = useState('')
@@ -173,25 +187,25 @@ const Documents = () => {
 
   return (
     <div className="content-area documents-container">
-      <div className="page-header">
-        <div>
-          <h1 className="page-title">Documents</h1>
-          <p className="page-subtitle">Upload, process, and summarize your documents with AI</p>
-        </div>
-        <label className="btn btn-primary" htmlFor="file-upload">
-          <Upload size={18} />
-          Upload Document
-        </label>
-        <input
-          id="file-upload"
-          type="file"
-          accept=".pdf,.doc,.docx,.txt"
-          onChange={handleFileUpload}
-          style={{ display: 'none' }}
-        />
-      </div>
-
       <PremiumLock featureName="Document Intelligence">
+        <div className="page-header">
+          <div>
+            <h1 className="page-title">Documents</h1>
+            <p className="page-subtitle">Upload, process, and summarize your documents with AI</p>
+          </div>
+          <label className="btn btn-primary" htmlFor="file-upload">
+            <Upload size={18} />
+            Upload Document
+          </label>
+          <input
+            id="file-upload"
+            type="file"
+            accept=".pdf,.doc,.docx,.txt"
+            onChange={handleFileUpload}
+            style={{ display: 'none' }}
+          />
+        </div>
+
         <div className="documents-layout">
           <div className="documents-list">
             <div className="documents-list-header">

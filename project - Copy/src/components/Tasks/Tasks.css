@@ -1,10 +1,21 @@
 .tasks-toolbar {
   display: flex;
-  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 1.5rem;
+}
+
+.toolbar-left {
+  display: flex;
   align-items: center;
   gap: 1rem;
-  margin-bottom: 1.5rem;
   flex-wrap: wrap;
+}
+
+.toolbar-divider {
+  width: 1px;
+  height: 24px;
+  background-color: var(--border);
+  margin: 0 0.5rem;
 }
 
 .search-box {
@@ -37,6 +48,9 @@
 }
 
 .filter-btn {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
   padding: 0.5rem 1rem;
   background: var(--bg-secondary);
   border: 1px solid var(--border);

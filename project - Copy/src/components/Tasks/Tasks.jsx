@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from 'react'
-import { Plus, CheckCircle2, Circle, Trash2, Edit2, Loader } from 'lucide-react'
+import { Plus, CheckCircle2, Circle, Trash2, Edit2, Loader, LayoutGrid, Clock } from 'lucide-react'
 import axios from 'axios'
 import { useUsage } from '../../context/UsageContext'
 import './Tasks.css'
@@ -173,10 +173,6 @@ const Tasks = () => {
           <h1 className="page-title">Tasks</h1>
           <p className="page-subtitle">Manage your daily tasks and stay organized</p>
         </div>
-        <button className="btn btn-primary" onClick={() => setShowAddTask(!showAddTask)}>
-          <Plus size={18} />
-          Add Task
-        </button>
       </div>
 
       {showAddTask && (
@@ -256,26 +252,38 @@ const Tasks = () => {
         </div>
       )}
 
-      <div className="tasks-toolbar">
-        <div className="filter-buttons">
-          <button
-            className={`filter-btn ${filter === 'all' ? 'active' : ''}`}
-            onClick={() => setFilter('all')}
-          >
-            All
+      <div className="tasks-toolbar glass-card" style={{ padding: '1rem 1.5rem' }}>
+        <div className="toolbar-left">
+          <button className="btn btn-primary" onClick={() => setShowAddTask(!showAddTask)}>
+            <Plus size={18} />
+            Add Task
           </button>
-          <button
-            className={`filter-btn ${filter === 'pending' ? 'active' : ''}`}
-            onClick={() => setFilter('pending')}
-          >
-            Pending
-          </button>
-          <button
-            className={`filter-btn ${filter === 'completed' ? 'active' : ''}`}
-            onClick={() => setFilter('completed')}
-          >
-            Completed
-          </button>
+          
+          <div className="toolbar-divider"></div>
+
+          <div className="filter-buttons">
+            <button
+              className={`filter-btn ${filter === 'all' ? 'active' : ''}`}
+              onClick={() => setFilter('all')}
+            >
+              <LayoutGrid size={16} />
+              All
+            </button>
+            <button
+              className={`filter-btn ${filter === 'pending' ? 'active' : ''}`}
+              onClick={() => setFilter('pending')}
+            >
+              <Clock size={16} />
+              Pending
+            </button>
+            <button
+              className={`filter-btn ${filter === 'completed' ? 'active' : ''}`}
+              onClick={() => setFilter('completed')}
+            >
+              <CheckCircle2 size={16} />
+              Completed
+            </button>
+          </div>
         </div>
       </div>
 

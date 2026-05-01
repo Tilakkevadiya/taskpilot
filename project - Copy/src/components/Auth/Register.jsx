@@ -92,7 +92,7 @@ const Register = () => {
                             type="text"
                             name="fullName"
                             className={`auth-input ${errors.fullName ? 'input-error' : ''}`}
-                            placeholder="John Doe"
+                            placeholder="Enter your name"
                             value={formData.fullName}
                             onChange={handleChange}
                         />

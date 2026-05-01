@@ -8,7 +8,12 @@ import './Header.css'
 const Header = ({ userData, onLogout }) => {
   const [showProfile, setShowProfile] = useState(false)
   const [showPhotoEditor, setShowPhotoEditor] = useState(false)
-  const [profilePhoto, setProfilePhoto] = useState(localStorage.getItem('userProfilePhoto') || null)
+  const photoStorageKey = `userProfilePhoto_${userData?.email || 'guest'}`
+  const [profilePhoto, setProfilePhoto] = useState(localStorage.getItem(photoStorageKey) || null)
+
+  useEffect(() => {
+    setProfilePhoto(localStorage.getItem(photoStorageKey) || null)
+  }, [photoStorageKey])
   const navigate = useNavigate()
   const { usage } = useUsage()
 
@@ -30,7 +35,7 @@ const Header = ({ userData, onLogout }) => {
       reader.onload = (e) => {
         const photoData = e.target.result
         setProfilePhoto(photoData)
-        localStorage.setItem('userProfilePhoto', photoData)
+        localStorage.setItem(photoStorageKey, photoData)
       }
       reader.readAsDataURL(file)
     }
@@ -38,12 +43,12 @@ const Header = ({ userData, onLogout }) => {
 
   const handleAvatarSelect = (avatar) => {
     setProfilePhoto(avatar)
-    localStorage.setItem('userProfilePhoto', avatar)
+    localStorage.setItem(photoStorageKey, avatar)
   }
 
   const handleRemovePhoto = () => {
     setProfilePhoto(null)
-    localStorage.removeItem('userProfilePhoto')
+    localStorage.removeItem(photoStorageKey)
   }
 
   const handleLogout = () => {
@@ -53,10 +58,6 @@ const Header = ({ userData, onLogout }) => {
 
   return (
     <header className="header">
-      <div className="header-search">
-        <Search size={20} />
-        <input type="text" placeholder="Search..." className="search-input" />
-      </div>
       <div className="header-actions">
         {isPremium ? (
           <div className="premium-badge">

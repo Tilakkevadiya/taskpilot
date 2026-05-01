@@ -46,7 +46,8 @@ const Dashboard = () => {
           ...prev,
           tasks: { total: tasks.length, completed: completedTasks },
           meetings: meetingsRes.data.data.length,
-          emails: JSON.parse(localStorage.getItem('emails') || '[]').length
+          emails: JSON.parse(localStorage.getItem(`taskpilot_emails_${user?.email || 'guest'}`) || '[]').length,
+          documents: JSON.parse(localStorage.getItem(`taskpilot_documents_${user?.email || 'guest'}`) || '[]').length
         }))
 
         // Upcoming meetings

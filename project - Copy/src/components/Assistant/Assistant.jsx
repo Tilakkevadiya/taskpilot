@@ -10,6 +10,7 @@ import textToSpeech from '../../services/textToSpeech';
 import useVoiceRecognition from '../../hooks/useVoiceRecognition';
 import PremiumLock from '../UI/PremiumLock';
 import { useUsage } from '../../context/UsageContext';
+import { useAuth } from '../../context/AuthContext';
 
 // Components
 import MessageBubble from './MessageBubble';
@@ -17,12 +18,13 @@ import TypingIndicator from './TypingIndicator';
 
 import './Assistant.css';
 
-const HISTORY_KEY = 'taskpilot_chat_history';
-
 const Assistant = () => {
   const navigate = useNavigate();
   const { decrementUsage } = useUsage();
+  const { user } = useAuth();
   const messagesEndRef = useRef(null);
+
+  const HISTORY_KEY = `taskpilot_chat_history_${user?.email || 'guest'}`;
   
   // State
   const [messages, setMessages] = useState(() => {
@@ -102,7 +104,7 @@ const Assistant = () => {
           toast.success("Meeting scheduled! 📅");
         },
         onCreateEmail: (data) => {
-          localStorage.setItem('voiceEmailDraft', JSON.stringify(data));
+          localStorage.setItem(`voiceEmailDraft_${user?.email || 'guest'}`, JSON.stringify(data));
           navigate('/email');
           toast.success("Email draft ready! 📧");
         },

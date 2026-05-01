@@ -99,11 +99,15 @@ public class PaymentService {
         boolean isValid = verifyOrderSignature(orderId, paymentId, signature);
 
         if (isValid) {
-            // Mark payment as VERIFIED (not yet CAPTURED — webhook will finalize)
+            // Mark payment as VERIFIED and upgrade user instantly
             paymentRepository.findByRazorpayOrderId(orderId).ifPresent(payment -> {
                 payment.setRazorpayPaymentId(paymentId);
                 payment.setStatus(Payment.PaymentStatus.VERIFIED);
                 paymentRepository.save(payment);
+                
+                // Perform the upgrade instantly instead of waiting for the webhook
+                // This ensures the token refresh call gets the updated PREMIUM status
+                upgradeUserToPremium(payment.getUser().getEmail(), paymentId, orderId);
             });
         } else {
             // Record failed verification

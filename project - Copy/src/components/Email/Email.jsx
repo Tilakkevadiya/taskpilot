@@ -4,17 +4,23 @@ import axios from 'axios'
 import { useUsage } from '../../context/UsageContext'
 import './Email.css'
 import { toast } from 'react-hot-toast'
+import { useAuth } from '../../context/AuthContext'
 import API_BASE_URL from "../../config/api";
 
 
 const Email = () => {
   const { decrementUsage } = useUsage()
+  const { user } = useAuth()
+  
+  const storageKey = `taskpilot_emails_${user?.email || 'guest'}`
+  const voiceStorageKey = `voiceEmailDraft_${user?.email || 'guest'}`
+
   const [emails, setEmails] = useState([])
 
   // Load emails from localStorage on component mount
   useEffect(() => {
     const loadEmails = () => {
-      const storedEmails = JSON.parse(localStorage.getItem('emails') || '[]')
+      const storedEmails = JSON.parse(localStorage.getItem(storageKey) || '[]')
       setEmails(storedEmails)
     }
 
@@ -22,7 +28,7 @@ const Email = () => {
 
     // Listen for storage changes
     const handleStorageChange = (e) => {
-      if (e.key === 'emails') {
+      if (e.key === storageKey) {
         loadEmails()
       }
     }
@@ -118,9 +124,9 @@ const Email = () => {
       date: new Date().toISOString().split('T')[0]
     }
 
-    const currentEmails = JSON.parse(localStorage.getItem('emails') || '[]')
+    const currentEmails = JSON.parse(localStorage.getItem(storageKey) || '[]')
     const updatedEmails = [newEmail, ...currentEmails]
-    localStorage.setItem('emails', JSON.stringify(updatedEmails))
+    localStorage.setItem(storageKey, JSON.stringify(updatedEmails))
     setEmails(updatedEmails)
 
     setComposeData({ to: '', subject: '', body: '', attachments: [] })
@@ -149,7 +155,7 @@ const Email = () => {
         const updatedEmails = emails.map(e =>
           e.id === id ? { ...e, status: 'sent' } : e
         )
-        localStorage.setItem('emails', JSON.stringify(updatedEmails))
+        localStorage.setItem(storageKey, JSON.stringify(updatedEmails))
         setEmails(updatedEmails)
         decrementUsage('emails');
       } catch (err) {
@@ -185,9 +191,9 @@ const Email = () => {
         date: new Date().toISOString().split('T')[0]
       }
       
-      const currentEmails = JSON.parse(localStorage.getItem('emails') || '[]')
+      const currentEmails = JSON.parse(localStorage.getItem(storageKey) || '[]')
       const updatedEmails = [newEmail, ...currentEmails]
-      localStorage.setItem('emails', JSON.stringify(updatedEmails))
+      localStorage.setItem(storageKey, JSON.stringify(updatedEmails))
       setEmails(updatedEmails)
 
       setComposeData({ to: '', subject: '', body: '', attachments: [] })
@@ -204,9 +210,9 @@ const Email = () => {
         status: 'draft',
         date: new Date().toISOString().split('T')[0]
       }
-      const currentEmails = JSON.parse(localStorage.getItem('emails') || '[]')
+      const currentEmails = JSON.parse(localStorage.getItem(storageKey) || '[]')
       const updatedEmails = [newEmail, ...currentEmails]
-      localStorage.setItem('emails', JSON.stringify(updatedEmails))
+      localStorage.setItem(storageKey, JSON.stringify(updatedEmails))
       setEmails(updatedEmails)
       setShowCompose(false)
       setComposeData({ to: '', subject: '', body: '', attachments: [] })
@@ -236,7 +242,7 @@ const Email = () => {
           ? { ...email, ...composeData, status: 'draft' }
           : email
       )
-      localStorage.setItem('emails', JSON.stringify(updatedEmails))
+      localStorage.setItem(storageKey, JSON.stringify(updatedEmails))
       setEmails(updatedEmails)
 
       setComposeData({ to: '', subject: '', body: '', attachments: [] })
@@ -257,7 +263,7 @@ const Email = () => {
 
   const deleteEmail = (id) => {
     const updatedEmails = emails.filter(email => email.id !== id)
-    localStorage.setItem('emails', JSON.stringify(updatedEmails))
+    localStorage.setItem(storageKey, JSON.stringify(updatedEmails))
     setEmails(updatedEmails)
     if (selectedEmail?.id === id) {
       setSelectedEmail(null)
@@ -266,7 +272,7 @@ const Email = () => {
 
   // Check for voice email draft on component mount
   useEffect(() => {
-    const voiceDraft = localStorage.getItem('voiceEmailDraft')
+    const voiceDraft = localStorage.getItem(voiceStorageKey)
     if (voiceDraft) {
       const emailData = JSON.parse(voiceDraft)
       setComposeData({
@@ -280,7 +286,7 @@ const Email = () => {
       setEditingEmailId(null)
 
       // Clear the voice draft after loading
-      localStorage.removeItem('voiceEmailDraft')
+      localStorage.removeItem(voiceStorageKey)
     }
   }, [])
 

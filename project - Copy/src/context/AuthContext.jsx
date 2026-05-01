@@ -53,7 +53,7 @@ export const AuthProvider = ({ children }) => {
         axios.defaults.headers.common['Authorization'] = `Bearer ${newToken}`;
 
         // Update user object in state and storage with PREMIUM plan
-        const updatedUser = { ...(user || {}), planType: 'PREMIUM' };
+        const updatedUser = { ...(user || {}), plan_type: 'PREMIUM' };
         setUser(updatedUser);
         localStorage.setItem('user', JSON.stringify(updatedUser));
     };
